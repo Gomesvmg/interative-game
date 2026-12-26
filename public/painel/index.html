@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel · Cerco ao Reino</title>
+  <link rel="stylesheet" href="/painel/painel.css">
+  <script type="module" src="/painel/painel.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="barra">
+      <a class="marca" href="/painel"><span class="brasao" aria-hidden="true">♜</span> Cerco ao Reino</a>
+      <div class="acoes-topo">
+        <span id="conexao" class="conexao" role="status">Conectando</span>
+        <a class="botao" href="/jogo" target="_blank" rel="noopener">Abrir tela do jogo <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="introducao">
+      <h1>Painel da partida</h1>
+      <span class="origem"><span class="ponto"></span> Modo simulador</span>
+    </section>
+
+    <form id="login" class="cartao acesso">
+      <div>
+        <h2>Acesso aos controles</h2>
+        <p>Use a chave mostrada no terminal ao iniciar o servidor.</p>
+      </div>
+      <div class="entrada-chave">
+        <label for="chave">Chave do painel</label>
+        <div class="linha"><input id="chave" type="password" required autocomplete="off"><button class="primario">Desbloquear</button></div>
+      </div>
+    </form>
+
+    <section class="cartao rodada" aria-labelledby="titulo-rodada">
+      <div class="cabecalho-cartao"><h2 id="titulo-rodada">Rodada</h2><span id="fase" class="etiqueta">Aguardando</span></div>
+      <div class="medidas">
+        <div><span>Tempo restante</span><strong id="tempo">--:--</strong></div>
+        <div><span>Nível do chefão</span><strong id="nivel">1</strong></div>
+        <div><span>Participantes</span><strong id="participantes">0</strong></div>
+      </div>
+      <div class="barras">
+        <label>Vida do chefão <span id="vida-chefao">—</span><progress id="chefao" class="chefao" value="0" max="1"></progress></label>
+        <label>Vida da muralha <span id="vida-muralha">—</span><progress id="muralha" class="muralha" value="0" max="1"></progress></label>
+        <label>Barra de curtidas <span id="valor-curtidas">—</span><progress id="curtidas" value="0" max="1"></progress></label>
+      </div>
+      <div id="controles" class="linha botoes-rodada">
+        <button data-acao="iniciar" class="primario" disabled>Iniciar rodada</button>
+        <button data-acao="pausar" disabled>Pausar</button>
+        <button data-acao="retomar" disabled>Retomar</button>
+        <button data-acao="reiniciar" disabled>Reiniciar</button>
+      </div>
+    </section>
+
+    <div class="grade">
+      <form id="evento" class="cartao evento">
+        <div class="cabecalho-cartao"><h2>Evento manual</h2></div>
+        <fieldset disabled>
+          <div class="campos-duplos">
+            <label>Nome do espectador<input name="nome" value="Ana do Vale" required maxlength="64"></label>
+            <label>ID do espectador<input name="usuarioId" value="ana" required maxlength="64"></label>
+          </div>
+          <label>Interação<select name="tipo" id="tipo">
+            <option value="comentario">Comentário</option><option value="curtida">Curtidas</option>
+            <option value="seguir">Seguir</option><option value="compartilhar">Compartilhar</option>
+            <option value="presente">Presente</option>
+          </select></label>
+          <div id="campos-comentario">
+            <label>Comentário<input name="texto" value="1" maxlength="60" aria-describedby="ajuda-comentario"></label>
+            <small id="ajuda-comentario">1 arqueiro · 2 mago · 3 curandeiro · A atacar · B reforçar</small>
+          </div>
+          <div id="campos-curtida" hidden><label>Quantidade<input name="quantidade" type="number" value="50" min="1" step="1"></label></div>
+          <div id="campos-presente" hidden>
+            <div class="campos-duplos">
+              <label>Valor total<input name="valorTotal" type="number" value="50" min="1" step="1"></label>
+              <label>ID do combo<input name="combo" maxlength="64" placeholder="Ex. combo-01" aria-describedby="ajuda-combo"></label>
+            </div>
+            <label class="checkbox"><input name="finalizado" type="checkbox" checked> Enviar como combo encerrado</label>
+            <small id="ajuda-combo">Para testar uma sequência, use o mesmo ID até enviar o total final. Presentes avulsos dispensam ID.</small>
+          </div>
+          <button class="primario" type="submit">Enviar evento</button>
+        </fieldset>
+      </form>
+
+      <div class="coluna">
+        <form id="simulador" class="cartao">
+          <div class="cabecalho-cartao"><h2>Público automático</h2><span class="etiqueta" id="status-simulador">Desligado</span></div>
+          <p>Preenche a rodada com espectadores que escolhem classes, votam, curtem e compartilham.</p>
+          <fieldset class="linha configuracao-sim" disabled>
+            <label>Espectadores<input name="quantidade" type="number" min="1" step="1" required></label>
+            <button type="submit" id="alternar-simulador">Ativar público</button>
+          </fieldset>
+        </form>
+
+        <section class="cartao votos" aria-labelledby="titulo-votos">
+          <div class="cabecalho-cartao"><h2 id="titulo-votos">Votação atual</h2><span class="etiqueta" id="tempo-voto">--:--</span></div>
+          <div class="opcoes">
+            <div><b>A</b><span>Atacar</span><strong id="votos-a">0</strong></div>
+            <div><b>B</b><span>Reforçar</span><strong id="votos-b">0</strong></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="grade ultima-grade">
+      <section class="cartao"><div class="cabecalho-cartao"><h2>Ranking</h2></div><ol id="ranking"><li class="vazio">Aguardando contribuições.</li></ol></section>
+      <section class="cartao"><div class="cabecalho-cartao"><h2>Últimas ações</h2></div><ul id="historico"><li class="vazio">Aguardando a primeira rodada.</li></ul></section>
+    </div>
+    <div id="mensagem" class="mensagem" role="status" hidden></div>
+    <button id="sair" class="sair" hidden>Bloquear painel</button>
+  </main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cerco ao Reino</title>
+  <link rel="stylesheet" href="/jogo/jogo.css">
+  <script type="importmap">
+    {"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/addons/"}}
+  </script>
+  <script type="module" src="/jogo/jogo.js"></script>
+</head>
+<body>
+  <main id="jogo" aria-label="Cerco ao Reino, mapa em terceira pessoa">
+    <canvas id="mundo" tabindex="0" aria-label="Campo de batalha em 3D"></canvas>
+    <div id="nomes-tropas" aria-hidden="true"></div>
+    <header class="placar">
+      <div class="titulo"><h1>Cerco ao Reino</h1><span class="nivel" id="nivel">Nível 1</span></div>
+      <div class="vidas">
+        <div class="vida chefao"><span>Chefão <b id="vida-chefao">—</b></span><progress aria-label="Vida do chefão" id="chefao" max="1" value="0"></progress></div>
+        <div class="vida muralha"><span>Muralha <b id="vida-muralha">—</b></span><progress aria-label="Vida da muralha" id="muralha" max="1" value="0"></progress></div>
+      </div>
+      <div class="subplacar"><span id="fase">Conectando ao servidor</span><strong id="tempo">—:—</strong></div>
+    </header>
+    <div class="informacoes">
+      <div class="local" id="local">Campo de batalha</div>
+      <div class="tropas" id="tropas" hidden></div>
+      <span class="tropas" id="fps" hidden></span>
+    </div>
+    <span class="nome" id="nome" hidden>Guardião do Reino</span>
+    <div class="entrada">
+      <p id="carregamento" role="status">Carregando o mapa…</p>
+      <button id="explorar" hidden>Explorar o reino</button>
+    </div>
+    <footer class="rodape">
+      <aside id="fim" class="fim" hidden><h2 id="resultado"></h2><ol id="ranking"></ol></aside>
+      <div class="chat" aria-label="Ações do chat">
+        <div><b>A</b> Atacar <strong id="votos-a">0</strong></div>
+        <div><b>B</b> Reforçar <strong id="votos-b">0</strong></div>
+        <div class="curtidas"><span>Golpe especial</span><progress id="curtidas" aria-label="Barra de curtidas" max="1" value="0"></progress></div>
+      </div>
+      <p class="classes-chat">No chat · <b>1</b> Arqueiro · <b>2</b> Mago · <b>3</b> Curandeiro</p>
+      <p class="controles"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Andar <span>·</span> Mouse Olhar <span>·</span> <kbd>Shift</kbd> Correr <span>·</span> <kbd>Esc</kbd> Soltar mouse</p>
+    </footer>
+  </main>
+</body>
+</html>
